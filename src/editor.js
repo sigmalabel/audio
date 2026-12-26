@@ -132,7 +132,7 @@ let fadeOutDurationSec = 2.0;
 let fadeGainNode = null;
 
 function cleanName(name) {
-  let base = (name || "").replace(/\.[^/.]+$/, "").trim();
+  let base = (name || "").trim().replace(/\.(wav|mp3|ogg|oga|flac|m4a|mp4|aac|aiff?|opus|webm|wma)$/i, "");
   base = base.replace(/[\x00-\x1f<>:"/\\|?*]/g, "-").trim();
   base = base.replace(/^[. ]+|[. ]+$/g, "");
   return base || "converted-audio";
@@ -903,13 +903,13 @@ function updateMotionUI() {
   updateOutputKey(); applyPreviewProcessing(); updateTrimUI(); updateFadeUI(); drawWaveform(); resetResult();
 }
 // Adds the speed preset to the file name, like "conquer - Slowed". Only runs when the
-// version changes, so a name you typed yourself is left alone.
+// version changes, so a name you typed yourself is left alone. Any version already at the
+// end is replaced, including one from an earlier export, like "conquer - Slowed (1)".
+const VERSION_SUFFIX = /(?:\s+-\s+(?:ultra slowed|super slowed|slowed|sped up)(?:\s*\(\d+\))?)+\s*$/i;
 function nameVersion(preset) {
   const label = preset && preset.dataset.usual !== "1" ? preset.firstChild.textContent.trim() : "";
   if (label === fileVersion) return;
-  const suffix = fileVersion && ` - ${fileVersion}`;
-  let name = elements.outputName.value;
-  if (suffix && name.endsWith(suffix)) name = name.slice(0, -suffix.length);
+  const name = elements.outputName.value.replace(VERSION_SUFFIX, "");
   fileVersion = label;
   elements.outputName.value = label ? `${name} - ${label}` : name;
 }
