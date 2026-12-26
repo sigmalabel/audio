@@ -6,7 +6,11 @@ A modern, browser-based audio editor and converter. It supports:
 - Seekable processed waveform preview
 - Varispeed from 0.5×–1.5×, with the natural matching pitch change
 - Independent ±12-semitone key/pitch shifting and target-key selection
-- A 10-band equalizer with Flat, Bass Boost, Club Punch, Vocal Clarity, Warm, and Bright presets
+- A 10-band equalizer with presets, Auto mix, reference matching, and a Custom slot for your own settings
+- Live loudness meter (LUFS and true peak), Before/After compare, and a switch to preview Spotify normalization
+- Reverb from 0 to 100%
+- Slowed and sped up presets that adjust to keep the track in tune
+- Keyboard shortcuts (press ? in the editor)
 - WAV, MP3, OGG Vorbis, FLAC, M4A/AAC, and AIFF output
 - Sample-rate conversion from 44.1–192 kHz and 16/24/32-bit lossless output
 - Channel selection, editable output filenames, and direct download

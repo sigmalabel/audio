@@ -3,107 +3,46 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#000000" />
-    <meta name="description" content="Convert audio formats, sample rates, and bit depths directly in your browser." />
+    <meta name="theme-color" content="#0b0c0f" />
+    <meta name="description" content="Change the speed, key and EQ of a track, trim it, and export to WAV, MP3, FLAC and more. Runs in your browser with nothing to install." />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-    <script src="/coi-serviceworker.js"></script>
+    <link rel="preload" href="/src/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin />
     <title>Sigma Audio</title>
   </head>
   <body>
-    <div id="app">
-      <header class="site-header">
-        <a class="brand" href="#top" aria-label="Sigma Audio home">
-          <span class="brand-sigma" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M19 4H5l7 8-7 8h14"/>
-            </svg>
-          </span>
-          <span>Sigma Audio</span>
-        </a>
-        <nav aria-label="Main navigation">
-          <a href="#converter">Converter</a>
+    <header class="nav">
+      <div class="wrap">
+        <a class="logo" href="#top" aria-label="Sigma Audio home"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M4 2h15.5l.6 5.4h-1.3c-.6-2.6-1.6-3.6-4.3-3.6H8.200l6.100 7.500-7 8.100h8.200c2.900 0 4-1.200 4.900-4.100h1.300L20.500 22H3.500v-1.200l7.900-9L4 3.200z"/></svg>Sigma Audio</a>
+        <nav aria-label="Main">
+          <a href="#converter">Editor</a>
           <a href="#how-it-works">How it works</a>
+          <a class="btn btn-blue" href="https://sigmalabel.xyz/#submit">Submit a track</a>
         </nav>
-        <a class="header-cta" href="#converter">Open tool</a>
-      </header>
+      </div>
+    </header>
 
-      <main id="top">
-        <section class="hero" aria-labelledby="hero-title">
-          <div class="orbit orbit-one"></div>
-          <div class="orbit orbit-two"></div>
-          <div class="glow glow-one"></div>
-          <div class="glow glow-two"></div>
+    <main id="top">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="wrap">
+          <h1 id="hero-title"><span class="l">Edit your track</span><span class="l">in <span class="pen">your browser.<svg viewBox="0 0 300 16" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M4 11C70 4 190 2 296 8"/></svg></span></span></h1>
+          <p class="lede">Change the speed, key and EQ, add reverb, then export to WAV, MP3, FLAC and more. No account needed, and your file stays on your device.</p>
+        </div>
 
-          <div class="hero-copy">
-            <div class="brand-badge">
-              <span class="badge-dot"></span>
-              <span>The Best Audio Engine for Underground & Major Artists</span>
-            </div>
-            <h1 id="hero-title">You shape <span class="mint-accent">the</span> sound.<br><span class="sigma-codebox"><span class="sigma-gradient-text">Sigma Audio</span></span> does the rest.</h1>
-            <p class="hero-description">We help artists shape, tune, and convert Phonk, Brazilian Funk, Hardstyle, Hardtekk, and electronic music with zero quality loss. Processed 100% locally in your browser.</p>
-            <div class="hero-actions">
-              <a class="primary-button" href="#converter">Convert an audio file</a>
-              <a class="secondary-button" href="#how-it-works">See how it works</a>
-            </div>
-            <div class="genre-tags" aria-label="Supported genres">
-              <span>Phonk</span>
-              <span>Brazilian Funk</span>
-              <span>Hardstyle</span>
-              <span>Hardtekk</span>
-              <span>Electronic</span>
-              <span>Lossless WAV</span>
-            </div>
+        <div class="sheet" id="converter">
+          <div class="sheet-top">
+            <strong>Audio editor</strong>
+            <span id="engineStatus" role="status">No file open</span>
           </div>
 
-          <div class="hero-visual" aria-hidden="true">
-            <div class="wave-stage">
-              <div class="stage-topline"><span>Untitled audio</span><span>01:42</span></div>
-              <div class="hero-wave">
-                <i style="--h:28%"></i><i style="--h:56%"></i><i style="--h:38%"></i><i style="--h:82%"></i><i style="--h:44%"></i><i style="--h:92%"></i><i style="--h:54%"></i><i style="--h:72%"></i><i style="--h:36%"></i><i style="--h:64%"></i><i style="--h:48%"></i><i style="--h:84%"></i><i style="--h:40%"></i><i style="--h:68%"></i><i style="--h:30%"></i><i style="--h:60%"></i><i style="--h:46%"></i><i style="--h:78%"></i><i style="--h:34%"></i><i style="--h:52%"></i><i style="--h:26%"></i>
-              </div>
-              <div class="stage-track"><span></span></div>
-              <div class="stage-footer"><span>LOSSLESS ENGINE</span><strong>100%</strong></div>
-            </div>
-            <div class="float-card card-format"><small>FORMAT</small><strong>WAV</strong><span>Lossless audio</span></div>
-            <div class="float-card card-rate"><small>SAMPLE RATE</small><strong>48.0</strong><span>kHz</span></div>
-            <div class="float-card card-depth"><small>BIT DEPTH</small><strong>16</strong><span>bit PCM</span></div>
-          </div>
-        </section>
-
-        <section class="converter-section" id="converter" aria-labelledby="converter-title">
-          <div class="section-heading">
-            <p class="eyebrow"><span></span> Tool 01</p>
-            <h2 id="converter-title">Convert without compromise.</h2>
-            <p>Analyze, tune, shape, convert, and download—without leaving your browser.</p>
+          <div class="upload-zone" id="uploadZone" tabindex="0" role="button" aria-label="Choose or drop an audio file">
+            <input id="fileInput" type="file" accept="audio/*,.wav,.mp3,.ogg,.oga,.flac,.m4a,.aac,.aiff,.aif,.opus,.wma" hidden />
+            <strong>Drop a track here</strong>
+            <span>WAV, MP3, FLAC, OGG, M4A or AIFF, up to 500 MB</span>
+            <span class="btn btn-blue" aria-hidden="true">Choose a file</span>
           </div>
 
-          <div class="converter-shell">
-            <div class="tool-titlebar">
-              <div>
-                <span class="status-dot"></span>
-                <strong>Audio converter</strong>
-              </div>
-              <span id="engineStatus">Engine loads when needed</span>
-            </div>
-
-            <div class="upload-zone" id="uploadZone" tabindex="0" role="button" aria-label="Choose or drop an audio file">
-              <input id="fileInput" type="file" accept="audio/*,.wav,.mp3,.ogg,.oga,.flac,.m4a,.aac,.aiff,.aif,.opus,.wma" hidden />
-              <div class="upload-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" role="img"><path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5M5 14v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4"/></svg>
-              </div>
-              <div class="upload-copy">
-                <strong id="uploadTitle">Drop your audio here</strong>
-                <span id="uploadSubtitle">or click to browse · WAV, MP3, OGG, FLAC, M4A and more</span>
-              </div>
-              <button class="choose-button" type="button" id="chooseButton">Choose file</button>
-            </div>
-
-            <div class="editor-workspace is-hidden" id="editorWorkspace">
-              <div class="workspace-main">
-              <div class="file-panel is-hidden" id="filePanel" aria-live="polite">
+          <div class="editor is-hidden" id="editorWorkspace">
+            <div class="is-hidden" id="filePanel">
               <div class="file-main">
                 <button class="play-button" id="playButton" type="button" aria-label="Play preview">
                   <svg class="play-icon" viewBox="0 0 24 24"><path d="m9 7 8 5-8 5V7Z"/></svg>
@@ -111,306 +50,220 @@
                 </button>
                 <div class="file-details">
                   <strong id="fileName">audio.wav</strong>
-                  <span id="fileMeta">—</span>
+                  <span class="facts"><span class="analysis-card"><span id="analysisBpm"></span> <span id="bpmConfidence"></span></span><span class="analysis-card"><span id="analysisKey"></span> <span id="analysisScale"></span></span><span id="analysisRate"></span><span id="analysisDepth"></span><span id="fileMeta"></span></span>
                 </div>
-                <button class="remove-button" id="removeButton" type="button" aria-label="Remove selected file">
-                  <svg viewBox="0 0 24 24"><path d="m7 7 10 10M17 7 7 17"/></svg>
-                </button>
+                <div class="compare" role="group" aria-label="Compare with the original">
+                  <button type="button" id="beforeButton" aria-pressed="false">Before<small id="beforeLevel">…</small></button>
+                  <button type="button" id="afterButton" aria-pressed="true">After<small id="afterLevel">…</small></button>
+                </div>
+                <button class="btn btn-gray btn-small" id="shortcutsButton" type="button">Shortcuts</button>
+                <button class="btn btn-gray btn-small" id="removeButton" type="button">Close</button>
               </div>
 
-              <div class="waveform-toolbar" aria-label="Audio waveform editing tools">
-                <div class="wave-tools-group" role="tablist" aria-label="Waveform tools">
-                  <button type="button" class="wave-tool-btn is-active" data-tool="cursor" role="tab" aria-selected="true" title="Cursor: Click anywhere on timeline to seek">
-                    <svg viewBox="0 0 24 24"><path d="M4 4l7 17 2.5-6.5L20 12z"/></svg>
-                    <span>Cursor</span>
-                  </button>
-                  <button type="button" class="wave-tool-btn" data-tool="trim" role="tab" aria-selected="false" title="Cut / Trim: Set start and end points to trim audio">
-                    <svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><line x1="20" y1="4" x2="8.12" y2="15.88"/><line x1="14.47" y1="14.48" x2="20" y2="20"/><line x1="8.12" y1="8.12" x2="12" y2="12"/></svg>
-                    <span>Cut (Trim)</span>
-                  </button>
-                  <button type="button" class="wave-tool-btn" data-tool="fadein" role="tab" aria-selected="false" title="Fade In: Automate fade-in length on the waveform">
-                    <svg viewBox="0 0 24 24"><path d="M3 20h18M3 20c8 0 10-14 18-14"/></svg>
-                    <span>Fade In</span>
-                  </button>
-                  <button type="button" class="wave-tool-btn" data-tool="fadeout" role="tab" aria-selected="false" title="Fade Out: Automate fade-out length on the waveform">
-                    <svg viewBox="0 0 24 24"><path d="M3 20h18M3 6c8 0 10 14 18 14"/></svg>
-                    <span>Fade Out</span>
-                  </button>
+              <div class="loudness">
+                <span class="meter-label">Loudness</span>
+                <span class="meter" aria-hidden="true"><span id="meterBar"></span></span>
+                <b id="meterValue">—</b>
+                <label class="switch"><input type="checkbox" id="spotifyToggle" /><i></i>Spotify normalization</label>
+                <span class="hint" id="loudnessNote"></span>
+              </div>
+
+              <div class="wave-toolbar">
+                <div class="chips" role="tablist" aria-label="Waveform tools">
+                  <button type="button" class="chip wave-tool-btn is-active" data-tool="cursor" role="tab" aria-selected="true"><svg viewBox="0 0 24 24"><path d="M4 4l7 17 2.5-6.5L20 12z"/></svg>Seek</button>
+                  <button type="button" class="chip wave-tool-btn" data-tool="trim" role="tab" aria-selected="false"><svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><line x1="20" y1="4" x2="8.12" y2="15.88"/><line x1="14.47" y1="14.48" x2="20" y2="20"/><line x1="8.12" y1="8.12" x2="12" y2="12"/></svg>Trim</button>
+                  <button type="button" class="chip wave-tool-btn" data-tool="fadein" role="tab" aria-selected="false"><svg viewBox="0 0 24 24"><path d="M3 20h18M3 20c8 0 10-14 18-14"/></svg>Fade in</button>
+                  <button type="button" class="chip wave-tool-btn" data-tool="fadeout" role="tab" aria-selected="false"><svg viewBox="0 0 24 24"><path d="M3 20h18M3 6c8 0 10 14 18 14"/></svg>Fade out</button>
                 </div>
-                <div class="wave-tool-context" id="waveToolContext">
-                  <div class="tool-context-pane" data-pane="cursor">
-                    <span class="tool-hint">Click waveform to seek</span>
-                  </div>
+                <div class="wave-context" id="waveToolContext">
+                  <div class="tool-context-pane" data-pane="cursor"></div>
                   <div class="tool-context-pane is-hidden" data-pane="trim">
-                    <span class="trim-indicator">Selected: <strong id="trimRangeLabel">0:00 – 0:00</strong> (<span id="trimDurationLabel">0:00</span>)</span>
-                    <button type="button" class="tool-action-btn" id="resetTrimBtn">Reset trim</button>
+                    <span><b id="trimRangeLabel">0:00 – 0:00</b> (<span id="trimDurationLabel">0:00</span>)</span>
+                    <button type="button" class="text-button" id="resetTrimBtn">Reset trim</button>
                   </div>
                   <div class="tool-context-pane is-hidden" data-pane="fadein">
-                    <label class="tool-toggle-label">
-                      <input type="checkbox" id="fadeInToggle" />
-                      <span class="toggle-slider"></span>
-                      <span>Fade In</span>
-                    </label>
-                    <span class="fade-pill" id="fadeInValueLabel">2.0s</span>
-                    <small class="tool-hint">Drag handle on waveform</small>
+                    <label class="switch"><input type="checkbox" id="fadeInToggle" /><i></i>Fade in</label>
+                    <b class="pill" id="fadeInValueLabel">2.0s</b>
                   </div>
                   <div class="tool-context-pane is-hidden" data-pane="fadeout">
-                    <label class="tool-toggle-label">
-                      <input type="checkbox" id="fadeOutToggle" />
-                      <span class="toggle-slider"></span>
-                      <span>Fade Out</span>
-                    </label>
-                    <span class="fade-pill" id="fadeOutValueLabel">2.0s</span>
-                    <small class="tool-hint">Drag handle on waveform</small>
+                    <label class="switch"><input type="checkbox" id="fadeOutToggle" /><i></i>Fade out</label>
+                    <b class="pill" id="fadeOutValueLabel">2.0s</b>
                   </div>
                 </div>
               </div>
 
-              <div class="waveform-wrap">
-                <canvas id="waveform" height="112" tabindex="0" role="slider" aria-label="Audio preview position. Click or use arrow keys to seek." aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></canvas>
-              </div>
-              <div class="preview-timeline">
+              <canvas id="waveform" tabindex="0" role="slider" aria-label="Preview position. Click or use the arrow keys to seek." aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></canvas>
+              <div class="timeline">
                 <span id="timeCurrent">0:00</span>
-                <span id="timelineStatus">Click anywhere on the waveform to seek</span>
+                <span id="timelineStatus">Click to jump to a spot</span>
                 <span id="timeTotal">0:00</span>
               </div>
-
-              <div class="analysis-heading">
-                <div><span>Source analysis</span><strong>Detected track details</strong></div>
-                <small>Calculated locally from your audio</small>
-              </div>
-              <div class="analysis-strip" aria-label="Detected track details">
-                <div class="analysis-card"><span>BPM</span><strong id="analysisBpm">—</strong><small id="bpmConfidence">Analyzing</small></div>
-                <div class="analysis-card"><span>Key</span><strong id="analysisKey">—</strong><small>Detected root</small></div>
-                <div class="analysis-card"><span>Scale</span><strong id="analysisScale">—</strong><small>Major / minor</small></div>
-                <div class="analysis-card"><span>Sample rate</span><strong id="analysisRate">—</strong><small>Source kHz</small></div>
-                <div class="analysis-card"><span>Bit depth</span><strong id="analysisDepth">—</strong><small>Source audio</small></div>
-              </div>
             </div>
-              </div>
 
-              <aside class="editor-sidebar" aria-label="Audio editing controls">
-                <div class="sidebar-heading">
-                  <div><span>Editing controls</span><strong>Shape your output</strong></div>
-                  <small>Preview updates live</small>
-                </div>
-
-            <form class="settings-grid" id="settingsForm">
-              <label>
-                <span>Output format</span>
-                <div class="select-wrap">
-                  <select id="formatSelect">
-                    <option value="wav">WAV</option>
-                    <option value="mp3">MP3</option>
-                    <option value="ogg">OGG Vorbis</option>
-                    <option value="flac">FLAC</option>
-                    <option value="m4a">M4A (AAC)</option>
-                    <option value="aac">AAC</option>
-                    <option value="aiff">AIFF</option>
-                  </select>
-                </div>
-              </label>
-              <label>
-                <span>Sample rate</span>
-                <div class="select-wrap">
-                  <select id="rateSelect">
-                    <option value="original" selected>Keep original</option>
-                    <option value="44100">44.1 kHz</option>
-                    <option value="48000">48 kHz</option>
-                    <option value="88200">88.2 kHz</option>
-                    <option value="96000">96 kHz</option>
-                    <option value="192000">192 kHz</option>
-                  </select>
-                </div>
-              </label>
-              <label id="depthField">
-                <span>Bit depth</span>
-                <div class="select-wrap">
-                  <select id="depthSelect">
-                    <option value="original" selected>Keep original</option>
-                    <option value="24">24 bit</option>
-                    <option value="16">16 bit</option>
-                    <option value="32">32 bit float</option>
-                  </select>
-                </div>
-              </label>
-              <label id="bitrateField" class="is-hidden">
-                <span>Bitrate</span>
-                <div class="select-wrap">
-                  <select id="bitrateSelect">
-                    <option value="320k" selected>320 kbps (Maximum quality)</option>
-                    <option value="256k">256 kbps</option>
-                    <option value="192k">192 kbps</option>
-                  </select>
-                </div>
-              </label>
-              <label>
-                <span>Channels</span>
-                <div class="select-wrap">
-                  <select id="channelSelect">
-                    <option value="original" selected>Keep original</option>
-                    <option value="1">Mono</option>
-                    <option value="2">Stereo</option>
-                  </select>
-                </div>
-              </label>
-              <label class="name-field">
-                <span>Output filename</span>
-                <div class="filename-input">
-                  <input id="outputName" type="text" value="converted-audio" maxlength="120" spellcheck="false" />
-                  <b id="extensionLabel">.wav</b>
-                </div>
-              </label>
-            </form>
-
-            <div class="processing-panel is-hidden" id="processingPanel">
-              <section class="motion-card" aria-labelledby="motionTitle">
+            <div class="controls is-hidden" id="processingPanel">
+              <section aria-labelledby="motionTitle">
                 <div class="panel-heading">
-                  <div><span>Time & pitch</span><h3 id="motionTitle">Speed and key</h3></div>
-                  <button class="mini-button" id="resetMotion" type="button">Reset</button>
+                  <h3 id="motionTitle">Speed and key</h3>
+                  <button class="text-button" id="resetMotion" type="button">Reset</button>
                 </div>
-
-                <div class="control-block">
+                <div class="control">
                   <div class="control-label"><label for="speedRange">Speed</label><output id="speedValue">1.00×</output></div>
-                  <input class="accent-range" id="speedRange" type="range" min="0.5" max="1.5" value="1" step="0.01" />
-                  <div class="range-ends"><span>Slower + lower</span><span id="naturalPitchValue">Natural pitch: 0.0 st</span><span>Faster + higher</span></div>
-                  <div class="quick-values" aria-label="Speed presets">
-                    <button type="button" data-speed="0.7">Ultra Slowed</button>
-                    <button type="button" data-speed="0.8">Super Slowed</button>
-                    <button type="button" data-speed="0.9">Slowed</button>
-                    <button type="button" data-speed="1" class="is-active">Normal</button>
-                    <button type="button" data-speed="1.1">Sped Up</button>
-                    <button type="button" data-speed="1.2">Super Sped Up</button>
-                    <button type="button" data-speed="1.3">Ultra Sped Up</button>
+                  <input class="range" id="speedRange" type="range" min="0.5" max="1.5" value="1" step="0.01" />
+                  <div class="chips speeds" aria-label="Speed presets">
+                    <button class="chip" type="button" data-usual="0.7" data-speed="0.7">Ultra slowed<small>0.70×</small></button>
+                    <button class="chip" type="button" data-usual="0.8" data-speed="0.8">Super slowed<small>0.80×</small></button>
+                    <button class="chip" type="button" data-usual="0.9" data-speed="0.9">Slowed<small>0.90×</small></button>
+                    <button class="chip is-active" type="button" data-usual="1" data-speed="1">Normal<small>1.00×</small></button>
+                    <button class="chip" type="button" data-usual="1.1" data-speed="1.1">Sped up<small>1.10×</small></button>
                   </div>
+                  <p class="hint" id="naturalPitchValue"></p>
                 </div>
-
-                <div class="pitch-grid">
-                  <label>
-                    <span>Target key</span>
-                    <div class="select-wrap">
-                      <select id="targetKeySelect">
-                        <option value="source">No added transposition</option>
-                        <option value="0">C</option><option value="1">C♯</option><option value="2">D</option><option value="3">D♯</option>
-                        <option value="4">E</option><option value="5">F</option><option value="6">F♯</option><option value="7">G</option>
-                        <option value="8">G♯</option><option value="9">A</option><option value="10">A♯</option><option value="11">B</option>
-                        <option value="custom">Custom semitones</option>
-                      </select>
-                    </div>
-                  </label>
-                  <div class="output-key-card"><span>Preview output key</span><strong id="outputKey">—</strong><small id="outputKeyDetail">Upload a track to detect its key</small></div>
+                <div class="control">
+                  <div class="control-label"><label for="pitchRange">Pitch without changing speed</label><output id="pitchValue">0 st</output></div>
+                  <input class="range" id="pitchRange" type="range" min="-12" max="12" value="0" step="0.1" />
                 </div>
-
-                <div class="control-block compact-control">
-                  <div class="control-label"><label for="pitchRange">Fine pitch shift</label><output id="pitchValue">0 st</output></div>
-                  <input class="accent-range" id="pitchRange" type="range" min="-12" max="12" value="0" step="0.1" />
-                  <div class="range-ends"><span>−12 st</span><span>Changes key, not duration</span><span>+12 st</span></div>
-                </div>
-
-                <div class="control-block compact-control">
-                  <div class="control-label"><label for="volumeRange">Track volume</label><output id="volumeValue">+0.0 dB</output></div>
-                  <input class="accent-range" id="volumeRange" type="range" min="-12" max="12" value="0" step="0.5" />
-                  <div class="range-ends"><span>−12 dB (Softer)</span><span>0.0 dB (Original)</span><span>+12 dB (Boost)</span></div>
+                <div class="control key-row">
+                  <label class="field"><span>Change key to</span><span class="select-wrap"><select id="targetKeySelect">
+                      <option value="source">Keep the same key</option>
+                      <option value="0">C</option><option value="1">C♯</option><option value="2">D</option><option value="3">D♯</option>
+                      <option value="4">E</option><option value="5">F</option><option value="6">F♯</option><option value="7">G</option>
+                      <option value="8">G♯</option><option value="9">A</option><option value="10">A♯</option><option value="11">B</option>
+                      <option value="custom">Custom</option>
+                    </select></span></label>
+                  <div class="output-key"><span>Now in</span><strong id="outputKey">—</strong><small id="outputKeyDetail"></small></div>
                 </div>
               </section>
 
-              <section class="eq-card" aria-labelledby="eqTitle">
-                <div class="panel-heading eq-heading">
-                  <div><span>10-band equalizer</span><h3 id="eqTitle">Shape the frequency balance</h3></div>
-                  <div class="eq-presets" aria-label="EQ presets">
-                    <button type="button" data-eq-preset="flat" class="is-active">Flat</button>
-                    <button type="button" data-eq-preset="bass">Bass boost</button>
-                    <button type="button" data-eq-preset="club">Club punch</button>
-                    <button type="button" data-eq-preset="vocals">Vocal clarity</button>
-                    <button type="button" data-eq-preset="warm">Warm</button>
-                    <button type="button" data-eq-preset="bright">Bright</button>
-                  </div>
+              <section aria-labelledby="eqTitle">
+                <div class="panel-heading">
+                  <h3 id="eqTitle">EQ</h3>
+                  <p class="hint auto-note"><span id="autoMixNote"></span> <button class="text-button is-hidden" type="button" id="autoMixUndo">Undo</button></p>
+                  <button class="btn btn-gray btn-small" id="autoMixButton" type="button">Auto mix</button>
                 </div>
-                <div class="reference-eq" id="referenceEq">
-                  <div class="reference-copy">
-                    <span class="reference-icon" aria-hidden="true">
-                      <svg viewBox="0 0 24 24"><path d="M4 12h2l2-7 4 14 3-10 2 6h3M5 21h14"/></svg>
-                    </span>
-                    <div><strong>Match a reference track</strong><p>Upload a second song to copy its tonal balance and optionally match its volume.</p></div>
-                  </div>
+                <div class="chips" aria-label="EQ presets">
+                  <button class="chip is-active" type="button" data-eq-preset="flat">Flat</button>
+                  <button class="chip is-hidden" type="button" data-eq-preset="custom">Custom</button>
+                  <button class="chip is-hidden" type="button" data-eq-preset="auto">Auto mix</button>
+                  <button class="chip is-hidden" type="button" data-eq-preset="match">Matched</button>
+                  <button class="chip" type="button" data-eq-preset="bass">Bass boost</button>
+                  <button class="chip" type="button" data-eq-preset="club">Club</button>
+                  <button class="chip" type="button" data-eq-preset="vocals">Vocals</button>
+                  <button class="chip" type="button" data-eq-preset="warm">Warm</button>
+                  <button class="chip" type="button" data-eq-preset="bright">Bright</button>
+                </div>
+                <div class="eq-knobs" id="eqKnobs"></div>
+                <div class="reference">
                   <input id="referenceInput" type="file" accept="audio/*,.wav,.mp3,.ogg,.oga,.flac,.m4a,.aac,.aiff,.aif,.opus" hidden />
-                  <div class="reference-drop" id="referenceDrop" role="button" tabindex="0" aria-label="Upload an EQ reference track">
-                    <span id="referencePrompt">Drop reference audio here</span>
-                    <small id="referenceStatus">or click to browse</small>
+                  <div class="reference-drop" id="referenceDrop" role="button" tabindex="0" aria-label="Choose or drop a song to match">
+                    <span id="referencePrompt">Match another song</span>
+                    <small id="referenceStatus">Drop it here or click to browse</small>
                   </div>
                   <div class="reference-controls is-hidden" id="referenceControls">
-                    <div class="reference-file"><span><i></i><b id="referenceName">Reference audio</b></span><button type="button" id="referenceRemove">Remove</button></div>
-                    <label class="reference-strength" for="matchStrength">
-                      <span>Match EQ curve <output id="matchStrengthValue">85%</output></span>
-                      <input class="accent-range" id="matchStrength" type="range" min="0" max="100" value="85" step="1" />
-                    </label>
-                    <div class="reference-volume-row">
-                      <div class="volume-text">
-                        <span class="volume-title">Match volume</span>
-                        <small id="matchVolumeDetail">Match track loudness to reference</small>
-                      </div>
-                      <div class="volume-toggle-group">
-                        <span class="volume-badge" id="matchVolumeBadge">+0.0 dB</span>
-                        <label class="toggle-switch" for="matchVolumeToggle">
-                          <input type="checkbox" id="matchVolumeToggle" />
-                          <span class="toggle-slider"></span>
-                        </label>
-                      </div>
+                    <div class="reference-row"><b id="referenceName">Reference audio</b><button class="text-button" type="button" id="referenceRemove">Remove</button></div>
+                    <div class="reference-row match-row">
+                      <label for="matchStrength">EQ match</label>
+                      <input class="range" id="matchStrength" type="range" min="0" max="100" value="85" step="1" />
+                      <output id="matchStrengthValue">85%</output>
+                      <label class="switch"><input type="checkbox" id="matchVolumeToggle" /><i></i>Volume too</label>
+                      <b class="pill" id="matchVolumeBadge">+0.0 dB</b>
                     </div>
+                    <p class="hint" id="matchVolumeDetail"></p>
                   </div>
                 </div>
-                <div class="eq-scale" aria-hidden="true"><span>+12</span><span>0 dB</span><span>−12</span></div>
-                <div class="eq-knobs" id="eqKnobs"></div>
-                <p class="eq-help">Drag a knob up or down · double-click to reset a band</p>
+              </section>
+
+              <section class="output" aria-labelledby="outputTitle">
+                <div class="panel-heading"><h3 id="outputTitle">Reverb</h3></div>
+                <div class="eq-knob knob-big" id="reverbKnob" role="slider" tabindex="0" aria-label="Reverb percent" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" style="--amount: 0">
+                  <span class="eq-knob-face"><i></i></span><output>0%</output>
+                </div>
+                <div class="control">
+                  <div class="control-label"><label for="volumeRange">Volume</label><output id="volumeValue">0.0 dB</output></div>
+                  <input class="range" id="volumeRange" type="range" min="-12" max="12" value="0" step="0.5" />
+                </div>
               </section>
             </div>
 
-            <div class="progress-wrap is-hidden" id="progressWrap" aria-live="polite">
-              <div class="progress-label"><span id="progressText">Preparing engine…</span><strong id="progressPercent">0%</strong></div>
-              <div class="progress-track"><span id="progressBar"></span></div>
-            </div>
-
-            <div class="tool-message is-hidden" id="toolMessage" role="alert"></div>
-
-            <div class="tool-footer">
-              <p><svg viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 4.6 2.9 8.6 7 10 4.1-1.4 7-5.4 7-10V6l-7-3Zm-3 9 2 2 4-4"/></svg>Your file never leaves this browser.</p>
-              <button class="convert-button" id="convertButton" type="button" disabled>
-                <span class="convert-label">Render edited audio</span>
-                <span class="download-label">Download file</span>
-                <svg viewBox="0 0 24 24"><path d="M12 5v12m0 0 5-5m-5 5-5-5M5 20h14"/></svg>
-              </button>
-            </div>
-              </aside>
+            <div class="export-row">
+              <div class="export-state" aria-live="polite">
+                <div class="progress is-hidden" id="progressWrap">
+                  <div class="control-label"><span id="progressText">Starting…</span><output id="progressPercent">0%</output></div>
+                  <div class="progress-track"><span id="progressBar"></span></div>
+                </div>
+                <div class="tool-message is-hidden" id="toolMessage" role="alert"></div>
+              </div>
+              <form class="export-fields" id="settingsForm" aria-label="Export settings">
+                <label class="field"><span>Format</span><span class="select-wrap"><select id="formatSelect">
+                      <option value="wav">WAV</option>
+                      <option value="mp3">MP3</option>
+                      <option value="ogg">OGG Vorbis</option>
+                      <option value="flac">FLAC</option>
+                      <option value="m4a">M4A (AAC)</option>
+                      <option value="aac">AAC</option>
+                      <option value="aiff">AIFF</option>
+                    </select></span></label>
+                <label class="field"><span>Sample rate</span><span class="select-wrap"><select id="rateSelect">
+                      <option value="original" selected>Keep original</option>
+                      <option value="44100">44.1 kHz</option>
+                      <option value="48000">48 kHz</option>
+                      <option value="88200">88.2 kHz</option>
+                      <option value="96000">96 kHz</option>
+                      <option value="192000">192 kHz</option>
+                    </select></span></label>
+                <label class="field" id="depthField"><span>Bit depth</span><span class="select-wrap"><select id="depthSelect">
+                      <option value="original" selected>Keep original</option>
+                      <option value="24">24 bit</option>
+                      <option value="16">16 bit</option>
+                      <option value="32">32 bit float</option>
+                    </select></span></label>
+                <label class="field is-hidden" id="bitrateField"><span>Bitrate</span><span class="select-wrap"><select id="bitrateSelect">
+                      <option value="320k" selected>320 kbps</option>
+                      <option value="256k">256 kbps</option>
+                      <option value="192k">192 kbps</option>
+                    </select></span></label>
+                <label class="field"><span>Channels</span><span class="select-wrap"><select id="channelSelect">
+                      <option value="original" selected>Keep original</option>
+                      <option value="1">Mono</option>
+                      <option value="2">Stereo</option>
+                    </select></span></label>
+                <label class="field name-field"><span>File name</span><span class="filename-input"><input id="outputName" type="text" value="converted-audio" maxlength="120" spellcheck="false" /><b id="extensionLabel">.wav</b></span></label>
+              </form>
+              <div class="export-bar"><button class="btn btn-blue" id="convertButton" type="button" disabled><span class="convert-label">Export track</span></button></div>
             </div>
           </div>
-        </section>
+        </div>
+      </section>
 
-        <section class="process-section" id="how-it-works" aria-labelledby="process-title">
-          <div class="process-intro">
-            <p class="eyebrow"><span></span> A cleaner workflow</p>
-            <h2 id="process-title">From source to ready<br>in three moves.</h2>
-          </div>
-          <ol class="steps">
-            <li><b>01</b><div><strong>Drop it in</strong><p>Choose an audio file from your device. Nothing is uploaded.</p></div></li>
-            <li><b>02</b><div><strong>Set the output</strong><p>Pick the format, sample rate, bit depth, channels, and filename.</p></div></li>
-            <li><b>03</b><div><strong>Take it with you</strong><p>Convert locally, preview the result, and download immediately.</p></div></li>
-          </ol>
-        </section>
-      </main>
+      <section class="about wrap" id="how-it-works" aria-labelledby="process-title">
+        <h2 id="process-title">How it <span class="pen">works.<svg viewBox="0 0 300 16" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M4 11C70 4 190 2 296 8"/></svg></span></h2>
+        <dl>
+          <div><dt>Open a track</dt><dd>Drop in a file and you'll see its waveform, BPM and key. BPM and key are estimates, so check them by ear.</dd></div>
+          <div><dt>Slow it or speed it up</dt><dd>Go anywhere from 0.5× to 1.5×, or tap a slowed or sped up preset. The presets shift by a hair when that keeps your track in tune. You can also move the key by up to 12 semitones and keep the length the same.</dd></div>
+          <div><dt>Fix the sound</dt><dd>Auto mix sets the EQ and volume for the whole track, not separate instruments. You can also use the 10-band EQ yourself, or load a song you like and copy its EQ and volume. Flip between Before and After as you go, and turn on Spotify normalization to hear how loud it will play there.</dd></div>
+          <div><dt>Export it</dt><dd>Save as WAV, AIFF, FLAC, MP3, OGG, M4A or AAC. Lossless formats go up to 32-bit and 192 kHz. The first export takes longer because the converter has to download.</dd></div>
+        </dl>
+      </section>
+    </main>
 
-      <footer>
-        <a class="brand" href="#top">
-          <span class="brand-sigma" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M19 4H5l7 8-7 8h14"/>
-            </svg>
-          </span>
-          <span>Sigma Audio</span>
-        </a>
-        <p>Engineered for Phonk, Brazilian Funk, electronic, and high-fidelity artists.</p>
-        <a href="#converter">Back to converter</a>
-      </footer>
-    </div>
+    <footer><div class="wrap"><span>© 2026 Sigma Label LLC. All rights reserved.</span><a href="https://sigmalabel.xyz">sigmalabel.xyz</a></div></footer>
+    <dialog id="shortcuts" aria-labelledby="shortcutsTitle">
+      <h2 id="shortcutsTitle">Keyboard shortcuts</h2>
+      <dl>
+        <div><dt><kbd>Space</kbd></dt><dd>Play or pause</dd></div>
+        <div><dt><kbd>←</kbd><kbd>→</kbd></dt><dd>Jump 5 seconds</dd></div>
+        <div><dt><kbd>Home</kbd></dt><dd>Back to the start</dd></div>
+        <div><dt><kbd>B</kbd></dt><dd>Before / after</dd></div>
+        <div><dt><kbd>F</kbd></dt><dd>Flat / your last EQ preset</dd></div>
+        <div><dt><kbd>N</kbd></dt><dd>Spotify normalization</dd></div>
+        <div><dt><kbd>M</kbd></dt><dd>Auto mix</dd></div>
+        <div><dt><kbd>1</kbd> to <kbd>5</kbd></dt><dd>Speed presets</dd></div>
+        <div><dt><kbd>S</kbd><kbd>T</kbd><kbd>I</kbd><kbd>O</kbd></dt><dd>Seek, trim, fade in, fade out</dd></div>
+        <div><dt><kbd>E</kbd></dt><dd>Export</dd></div>
+        <div><dt><kbd>?</kbd></dt><dd>Show this list</dd></div>
+      </dl>
+      <form method="dialog"><button class="btn btn-blue">Close</button></form>
+    </dialog>
+    <div id="ring" aria-hidden="true"></div>
     <script type="module" src="/src/editor.js"></script>
   </body>
 </html>
