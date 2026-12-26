@@ -35,7 +35,7 @@ const elements = {
   message: $("#toolMessage"), engineStatus: $("#engineStatus"), bpm: $("#analysisBpm"),
   bpmConfidence: $("#bpmConfidence"), key: $("#analysisKey"), scale: $("#analysisScale"),
   analysisRate: $("#analysisRate"), analysisDepth: $("#analysisDepth"), speed: $("#speedRange"),
-  speedValue: $("#speedValue"), naturalPitch: $("#naturalPitchValue"), targetKey: $("#targetKeySelect"),
+  speedValue: $("#speedValue"), targetKey: $("#targetKeySelect"),
   pitch: $("#pitchRange"), pitchValue: $("#pitchValue"), volume: $("#volumeRange"), volumeValue: $("#volumeValue"), outputKey: $("#outputKey"),
   outputKeyDetail: $("#outputKeyDetail"), resetMotion: $("#resetMotion"), eqKnobs: $("#eqKnobs"),
   referenceInput: $("#referenceInput"), referenceDrop: $("#referenceDrop"), referencePrompt: $("#referencePrompt"),
@@ -88,6 +88,7 @@ let spotifyNode = null;
 let loudness = null;
 let loudnessTimer = 0;
 let loudnessCache = new Map();
+let fileVersion = "";
 let eqPreset = "flat";
 let lastEqPreset = null;
 let reverbNode = null;
@@ -895,14 +896,22 @@ function updateMotionUI() {
   elements.speedValue.textContent = `${speed.toFixed(2)}×`;
   elements.pitchValue.textContent = `${signed(pitch)} st`;
   const preset = $$("[data-speed]").find((button) => Math.abs(Number(button.dataset.speed) - speed) < .005);
-  const usual = preset && preset.dataset.usual !== preset.dataset.speed ? preset.dataset.usual : null;
-  elements.naturalPitch.textContent = usual
-    ? `${speed.toFixed(2)}× instead of ${Number(usual).toFixed(2)}×, so it lands in tune`
-    : `Pitch moves with speed: ${signed(12 * Math.log2(speed))} st`;
+  nameVersion(preset);
   setRangeFill(elements.speed); setRangeFill(elements.pitch);
   if (elements.volume) setRangeFill(elements.volume);
   $$("[data-speed]").forEach((button) => button.classList.toggle("is-active", button === preset));
   updateOutputKey(); applyPreviewProcessing(); updateTrimUI(); updateFadeUI(); drawWaveform(); resetResult();
+}
+// Adds the speed preset to the file name, like "conquer - Slowed". Only runs when the
+// version changes, so a name you typed yourself is left alone.
+function nameVersion(preset) {
+  const label = preset && preset.dataset.usual !== "1" ? preset.firstChild.textContent.trim() : "";
+  if (label === fileVersion) return;
+  const suffix = fileVersion && ` - ${fileVersion}`;
+  let name = elements.outputName.value;
+  if (suffix && name.endsWith(suffix)) name = name.slice(0, -suffix.length);
+  fileVersion = label;
+  elements.outputName.value = label ? `${name} - ${label}` : name;
 }
 function updateSpeedPresets(tuning) {
   $$("[data-speed]").forEach((button) => {
